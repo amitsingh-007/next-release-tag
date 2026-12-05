@@ -3,7 +3,7 @@
 ## Running Locally
 
 - Fork this repository.
-- This project uses pnpm instead of npm; ensure pnpm 11 is installed (matching CI).
+- This project uses pnpm instead of npm; ensure pnpm 12 is installed (matching CI).
 - Run `pnpm install` in the root folder (this also installs the lefthook git hooks).
 - For local development:
   - Run `pnpm build` to bundle the action into the `dist/` folder (via [tsdown](https://tsdown.dev)).
@@ -25,5 +25,3 @@
 ## Development Guidelines
 
 - Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) for inline oxlint diagnostics and oxfmt formatting.
-- Use `pascalCase` naming throughout the project.
-- Add comments to complex logic as needed.

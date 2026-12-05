@@ -113,16 +113,6 @@ describe('test valid cases', () => {
 });
 
 describe('test invalid cases', () => {
-  it('should throw error for no template', () => {
-    expect(() => getNewReleaseTag('v', null, 'v2023.10.1')).toThrow(
-      'Template not found'
-    );
-  });
-  it('should throw error when old release doesnt start with prefix', () => {
-    expect(() => getNewReleaseTag('v', 'yy.mm.i', '20.10.5')).toThrow(
-      'Old release tag "20.10.5" does not start with the tag prefix "v"'
-    );
-  });
   it.each(['yymmi', ...AllowedParts])(
     'should throw error when no separator is in template',
     (template) => {

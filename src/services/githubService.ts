@@ -1,10 +1,15 @@
 import { getInput } from '@actions/core';
 import { context, getOctokit } from '@actions/github';
 
-export const fetchLatestReleaseTag = async () => {
+const getClient = () => {
   const githubToken = getInput('github_token', { required: true });
   const octokit = getOctokit(githubToken);
   const { owner, repo } = context.repo;
+  return { octokit, owner, repo };
+};
+
+export const fetchLatestReleaseTag = async () => {
+  const { octokit, owner, repo } = getClient();
   // Fetch only latest tag
   const response = await octokit.rest.repos.listTags({
     owner,
@@ -16,9 +21,7 @@ export const fetchLatestReleaseTag = async () => {
 };
 
 export const fetchLatestMatchingTag = async (pattern: string) => {
-  const githubToken = getInput('github_token', { required: true });
-  const octokit = getOctokit(githubToken);
-  const { owner, repo } = context.repo;
+  const { octokit, owner, repo } = getClient();
 
   // This endpoint returns all matching tags in a single response; it ignores
   // the per_page/page pagination parameters (see github/docs issue #3863).

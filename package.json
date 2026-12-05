@@ -12,7 +12,7 @@
     "lint:ci": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc",
     "test": "vitest run",
     "prepare": "lefthook install"
   },
