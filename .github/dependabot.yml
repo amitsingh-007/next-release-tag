@@ -17,3 +17,6 @@ updates:
     labels: []
     schedule:
       interval: 'monthly'
+    # pnpm refuses versions younger than 24h (its minimumReleaseAge default)
+    cooldown:
+      default-days: 1
