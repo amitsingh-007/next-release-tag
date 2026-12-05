@@ -1,10 +1,12 @@
 import { getInput } from '@actions/core';
 import { context, getOctokit } from '@actions/github';
 
-const getClient = () => ({
-  octokit: getOctokit(getInput('github_token', { required: true })),
-  ...context.repo,
-});
+const getClient = () => {
+  const githubToken = getInput('github_token', { required: true });
+  const octokit = getOctokit(githubToken);
+  const { owner, repo } = context.repo;
+  return { octokit, owner, repo };
+};
 
 export const fetchLatestReleaseTag = async () => {
   const { octokit, owner, repo } = getClient();
