@@ -21,7 +21,7 @@
     "@actions/github": "9.1.1"
   },
   "devDependencies": {
-    "@types/node": "26.1.1",
+    "@types/node": "26.6.11",
     "lefthook": "2.2.4",
     "oxfmt": "0.59.0",
     "oxlint": "1.96.0",
