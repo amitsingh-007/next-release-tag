@@ -25,5 +25,3 @@
 ## Development Guidelines
 
 - Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) for inline oxlint diagnostics and oxfmt formatting.
-- Use `pascalCase` naming throughout the project.
-- Add comments to complex logic as needed.
