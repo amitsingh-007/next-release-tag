@@ -46,6 +46,7 @@ describe('resolvePreviousTag', () => {
     mockInputs({ previous_tag: 'v1.2.3' });
     await expect(resolvePreviousTag('v', true)).resolves.toBe('v1.2.3');
     expect(mocks.fetchLatestMatchingTag).not.toHaveBeenCalled();
+    expect(mocks.fetchLatestReleaseTag).not.toHaveBeenCalled();
   });
 
   it('fetches the latest matching tag for a wildcard prefix', async () => {
