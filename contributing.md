@@ -3,7 +3,7 @@
 ## Running Locally
 
 - Fork this repository.
-- This project uses pnpm instead of npm; ensure pnpm 11 is installed (matching CI).
+- This project uses pnpm instead of npm; ensure pnpm 12 is installed (matching CI).
 - Run `pnpm install` in the root folder (this also installs the lefthook git hooks).
 - For local development:
   - Run `pnpm build` to bundle the action into the `dist/` folder (via [tsdown](https://tsdown.dev)).
