@@ -58,8 +58,6 @@ jobs:
           sha="$(git rev-parse "${TAG_NAME}^{commit}")"
 
           echo "Moving major tag '$major' -> $sha (from release '$TAG_NAME')"
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
           git tag -f "$major" "$sha"
           # persist-credentials is false, so authenticate this push explicitly.
           # GH_TOKEN is masked in logs by Actions.

@@ -6,38 +6,30 @@ import {
 import { getNewReleaseTag } from './services/releaseService';
 import { extractTagPrefix } from './utils';
 
-export const resolvePreviousTag = async (tagPrefixInput: string) => {
-  const previousTagOverride = getInput('previous_tag');
-
-  // If a previous tag is provided, use it
-  if (previousTagOverride) {
-    return previousTagOverride;
-  }
-
-  // extractTagPrefix only shortens the input when a trailing wildcard was
-  // present, so an unchanged value means there was no wildcard.
-  const tagPrefix = extractTagPrefix(tagPrefixInput);
-  return tagPrefix === tagPrefixInput
-    ? fetchLatestReleaseTag()
-    : fetchLatestMatchingTag(tagPrefix);
-};
+export const resolvePreviousTag = async (
+  tagPrefix: string,
+  hasWildcard: boolean
+) =>
+  getInput('previous_tag') ||
+  (hasWildcard ? fetchLatestMatchingTag(tagPrefix) : fetchLatestReleaseTag());
 
 export const run = async (): Promise<void> => {
   try {
     const tagPrefixInput = getInput('tag_prefix');
     const tagTemplate = getInput('tag_template');
-    const previousTagOverride = await resolvePreviousTag(tagPrefixInput);
-
-    const newReleaseTag = getNewReleaseTag(
-      extractTagPrefix(tagPrefixInput),
-      tagTemplate,
-      previousTagOverride
+    // Throws unless the only '*' (if any) is the last character.
+    const tagPrefix = extractTagPrefix(tagPrefixInput);
+    const previousTag = await resolvePreviousTag(
+      tagPrefix,
+      tagPrefixInput.endsWith('*')
     );
 
-    console.log(`Previous Release Tag: ${previousTagOverride}`);
+    const newReleaseTag = getNewReleaseTag(tagPrefix, tagTemplate, previousTag);
+
+    console.log(`Previous Release Tag: ${previousTag}`);
     console.log(`New Release Tag: ${newReleaseTag}`);
 
-    setOutput('prev_release_tag', previousTagOverride);
+    setOutput('prev_release_tag', previousTag);
     setOutput('next_release_tag', newReleaseTag);
   } catch (error_) {
     if (error_ instanceof Error) {
